@@ -10,7 +10,7 @@ import {
   AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid
 } from 'recharts';
 
-const API = import.meta.env.VITE_API_URL || 'https://eprsaas-server.onrender.com';
+const API = import.meta.env.VITE_API_URL || 'https://eprsaas-server.onrender.com/api';
 
 type User = {
   id: string;
