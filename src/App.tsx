@@ -660,7 +660,7 @@ export default function App() {
                           <b>{product.name}</b>
                           <small>{product.sku}</small>
                         </div>
-                        <span className="stock-warning">{product.stock} left</span>
+                        <span className="stock-warning">{product.stock} {product.unit || 'pcs'} left</span>
                       </div>
                     ))
                   ) : (
@@ -1244,7 +1244,7 @@ export default function App() {
                       <option value="">Select product</option>
                       {txCatalog.map((product: any) => (
                         <option key={product._id} value={product._id}>
-                          {product.name} · Stock {product.stock}
+                          {product.name} · Stock {product.stock} {product.unit || 'pcs'}
                         </option>
                       ))}
                     </select>
