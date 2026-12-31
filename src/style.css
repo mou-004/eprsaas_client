@@ -46,29 +46,41 @@
 @media(max-width:560px){.inventory-fields-grid{grid-template-columns:1fr}.notification-panel{right:-8px}}
 
 
-/* Refined enterprise sidebar and organization identity */
-.sidebar{background:#111820;border-right:1px solid #202a35;padding:25px 15px 17px}
-.brand{padding:0 10px 27px}
-.brand-mark{background:#263746;box-shadow:none;border:1px solid #34495a}
-.workspace{background:#1a2632;border:1px solid #2b3947;border-radius:10px;margin-bottom:27px}
-.workspace-icon{background:#dce8f0;color:#263746}
-.nav-label{color:#8492a2;font-size:9px;letter-spacing:1.35px}
-.nav-item{height:42px;border-radius:8px;color:#aab5c1;font-size:12px;transition:background .18s ease,color .18s ease}
-.nav-item:hover{background:#202d39;color:#f8fafc}
-.nav-item.active{background:#293744;color:#fff;box-shadow:none}
-.bottom-label{margin-top:24px}
-.sidebar-bottom{border-top:1px solid #26323e;padding-top:12px}
-.profile{border-top:0;padding:7px 5px 13px;gap:10px}
-.avatar{background:#344454;color:#f1f5f9}
-.profile-info b{font-size:11px;font-weight:600}
-.profile-info small{color:#9aa8b7}
-.organization-profile{display:flex;align-items:center;gap:10px;padding:11px 9px;margin-top:5px;background:#1a2632;border:1px solid #2a3947;border-radius:10px;min-width:0}
-.organization-avatar{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:8px;background:#344454;color:#dce8f0}
-.organization-info{flex:1;min-width:0}
-.organization-info b,.organization-info small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.organization-info b{font-size:11px;font-weight:600;color:#f8fafc}
-.organization-info small{font-size:9px;color:#9aa8b7;margin-top:4px}
-.organization-status{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#36b58a;box-shadow:0 0 0 3px #36b58a20}
-@media(max-width:760px){.sidebar{padding-top:19px}.organization-profile{margin-bottom:2px}}
-
-.notification-wrap{position:relative;display:flex;align-items:center}.notification-copy{flex:1;min-width:0}.notification-copy b{font-size:11px;color:#344054;line-height:1.4}.notification-copy small{display:block;font-size:10px;color:#667085;margin-top:4px;line-height:1.45}.notification-refresh{display:inline-flex;align-items:center;gap:5px}.notification-refresh:disabled{opacity:.55;cursor:wait}.notification-error{color:#b42318;background:#fff7f6}
+/* Password visibility control */
+.password-label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.password-input-wrap {
+  position: relative;
+  width: 100%;
+}
+.password-input-wrap input {
+  width: 100%;
+  padding-right: 46px;
+}
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #98a2b3;
+  cursor: pointer;
+  transition: color .2s ease, background .2s ease;
+}
+.password-toggle:hover {
+  color: #344054;
+  background: #f2f4f7;
+}
+.password-toggle:focus-visible {
+  outline: 2px solid #8175e8;
+  outline-offset: 2px;
+}

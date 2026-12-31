@@ -5,7 +5,7 @@ import {
   LayoutDashboard, Package, Users, Truck, ShoppingCart, ReceiptText,
   ChartNoAxesCombined, Settings, Search, Bell, Plus, LogOut, Menu,
   ArrowUpRight, AlertTriangle, ChevronDown, Trash2, Pencil, RefreshCw,
-  X, CircleDollarSign, Boxes, TrendingUp, CalendarDays, History, Download, Printer, Building2
+  X, CircleDollarSign, Boxes, TrendingUp, CalendarDays, History, Download, Printer, Building2, Eye, EyeOff
 } from 'lucide-react';
 import {
   AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid
@@ -90,6 +90,7 @@ export default function App() {
   });
 
   const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
+  const [showPassword, setShowPassword] = useState(false);
   const [authForm, setAuthForm] = useState({
     name: '',
     email: '',
@@ -429,15 +430,26 @@ export default function App() {
                 placeholder="you@company.com"
               />
             </label>
-            <label>
+            <label className="password-label">
               Password
-              <input
-                required
-                type="password"
-                value={authForm.password}
-                onChange={(event) => setAuthForm({ ...authForm, password: event.target.value })}
-                placeholder="At least 8 characters"
-              />
+              <div className="password-input-wrap">
+                <input
+                  required
+                  type={showPassword ? 'text' : 'password'}
+                  value={authForm.password}
+                  onChange={(event) => setAuthForm({ ...authForm, password: event.target.value })}
+                  placeholder="At least 8 characters"
+                />
+                <button
+                  type="button"
+                  className="password-toggle"
+                  onClick={() => setShowPassword((previous) => !previous)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  title={showPassword ? 'Hide password' : 'Show password'}
+                >
+                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
+              </div>
             </label>
 
             {error && <div className="error">{error}</div>}
