@@ -21,6 +21,8 @@ type User = {
   role: string;
 };
 
+type Currency = 'BDT' | 'USD';
+
 type TransactionItem = {
   productId: string;
   quantity: number;
@@ -55,6 +57,9 @@ const nav = [
 
 export default function App() {
   const [token, setToken] = useState(localStorage.getItem('epr_token') || '');
+  const [currency, setCurrency] = useState<Currency>(() =>
+    localStorage.getItem('epr_currency') === 'USD' ? 'USD' : 'BDT'
+  );
   const [user, setUser] = useState<User | null>(null);
   const [page, setPage] = useState('dashboard');
   const [data, setData] = useState<any>(null);
@@ -88,12 +93,17 @@ export default function App() {
     companyName: ''
   });
 
+  useEffect(() => {
+    localStorage.setItem('epr_currency', currency);
+  }, [currency]);
+
+  const currencySymbol = currency === 'BDT' ? '৳' : '$';
+
   const money = (value: number) =>
-    new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
+    `${currencySymbol}${new Intl.NumberFormat('en-US', {
+      minimumFractionDigits: 2,
       maximumFractionDigits: 2
-    }).format(Number(value) || 0);
+    }).format(Number(value) || 0)}`;
 
   async function load() {
     if (!token) return;
@@ -506,6 +516,25 @@ export default function App() {
             Workspace <span>/</span> <b>{title}</b>
           </div>
           <div className="top-actions">
+            <select
+              aria-label="Display currency"
+              title="Choose display currency"
+              value={currency}
+              onChange={(event) => setCurrency(event.target.value as Currency)}
+              style={{
+                height: 40,
+                padding: '0 12px',
+                border: '1px solid #e5e7eb',
+                borderRadius: 10,
+                background: '#ffffff',
+                color: '#344054',
+                fontWeight: 600,
+                cursor: 'pointer'
+              }}
+            >
+              <option value="BDT">৳ BDT (Taka)</option>
+              <option value="USD">$ USD (Dollar)</option>
+            </select>
             <div className="search-global">
               <Search size={16} />
               <input
@@ -951,7 +980,7 @@ export default function App() {
                             axisLine={false}
                             tickLine={false}
                             tick={{ fontSize: 10, fill: '#98a2b3' }}
-                            tickFormatter={(value) => '$' + value}
+                            tickFormatter={(value) => `${currencySymbol}${Number(value).toLocaleString('en-US')}`}
                           />
                           <Tooltip formatter={(value: any) => money(Number(value))} />
                           <Area
@@ -1002,7 +1031,7 @@ export default function App() {
                             axisLine={false}
                             tickLine={false}
                             tick={{ fontSize: 10, fill: '#98a2b3' }}
-                            tickFormatter={(value) => '$' + value}
+                            tickFormatter={(value) => `${currencySymbol}${Number(value).toLocaleString('en-US')}`}
                           />
                           <Tooltip formatter={(value: any) => money(Number(value))} />
                           <Area
