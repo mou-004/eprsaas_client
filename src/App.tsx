@@ -5,7 +5,7 @@ import {
   LayoutDashboard, Package, Users, Truck, ShoppingCart, ReceiptText,
   ChartNoAxesCombined, Settings, Search, Bell, Plus, LogOut, Menu,
   ArrowUpRight, AlertTriangle, ChevronDown, Trash2, Pencil, RefreshCw,
-  X, CircleDollarSign, Boxes, TrendingUp, CalendarDays, History, Download, Printer
+  X, CircleDollarSign, Boxes, TrendingUp, CalendarDays, History, Download, Printer, Building2
 } from 'lucide-react';
 import {
   AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid
@@ -70,6 +70,10 @@ export default function App() {
   const [modal, setModal] = useState(false);
   const [mobile, setMobile] = useState(false);
   const [form, setForm] = useState<any>({});
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const [notificationItems, setNotificationItems] = useState<any[]>([]);
+  const [notificationLoading, setNotificationLoading] = useState(false);
+  const [notificationError, setNotificationError] = useState('');
 
   // Purchase and sales modal state
   const [txOpen, setTxOpen] = useState(false);
@@ -149,6 +153,29 @@ export default function App() {
     // load is intentionally called when the active page or search query changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [token, user, page, query]);
+
+  async function loadNotifications() {
+    if (!token) return;
+    setNotificationLoading(true);
+    setNotificationError('');
+    try {
+      const dashboard = await request('/dashboard', token);
+      const lowStock = Array.isArray(dashboard?.lowStock) ? dashboard.lowStock : [];
+      setNotificationItems(lowStock);
+      // Keep dashboard data in sync when the dashboard is currently visible.
+      if (page === 'dashboard') setData(dashboard);
+    } catch (err: any) {
+      setNotificationError(err?.message || 'Unable to load notifications.');
+    } finally {
+      setNotificationLoading(false);
+    }
+  }
+
+  async function toggleNotifications() {
+    const nextOpen = !notificationsOpen;
+    setNotificationsOpen(nextOpen);
+    if (nextOpen) await loadNotifications();
+  }
 
   async function authenticate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -500,9 +527,20 @@ export default function App() {
               <b>{user.name}</b>
               <small>{user.role}</small>
             </div>
-            <button className="icon-btn" onClick={logout} title="Sign out">
+            <button className="icon-btn" onClick={logout} title="Sign out" aria-label="Sign out">
               <LogOut size={17} />
             </button>
+          </div>
+
+          <div className="organization-profile" aria-label="Organization profile">
+            <div className="organization-avatar">
+              <Building2 size={19} />
+            </div>
+            <div className="organization-info">
+              <b title={user.companyName}>{user.companyName || 'Your organization'}</b>
+              <small>Organization profile</small>
+            </div>
+            <span className="organization-status" title="Organization workspace" />
           </div>
         </div>
       </aside>
@@ -544,10 +582,61 @@ export default function App() {
               />
               <kbd>⌘ K</kbd>
             </div>
-            <button className="icon-btn notification">
-              <Bell size={18} />
-              <i />
-            </button>
+            <div className="notification-wrap">
+              <button
+                type="button"
+                className="icon-btn notification"
+                aria-label="Open stock notifications"
+                aria-expanded={notificationsOpen}
+                onClick={toggleNotifications}
+              >
+                <Bell size={18} />
+                {notificationItems.length > 0 && (
+                  <span className="notification-count">
+                    {notificationItems.length > 99 ? '99+' : notificationItems.length}
+                  </span>
+                )}
+              </button>
+              {notificationsOpen && (
+                <div className="notification-panel" role="dialog" aria-label="Stock notifications">
+                  <div className="notification-panel-head">
+                    <div>
+                      <b>Notifications</b>
+                      <small>{notificationItems.length} stock alert{notificationItems.length === 1 ? '' : 's'}</small>
+                    </div>
+                    <button type="button" className="notification-refresh" onClick={loadNotifications} disabled={notificationLoading}>
+                      <RefreshCw size={12} /> {notificationLoading ? 'Loading' : 'Refresh'}
+                    </button>
+                  </div>
+                  {notificationError ? (
+                    <div className="notification-empty notification-error">{notificationError}</div>
+                  ) : notificationLoading && notificationItems.length === 0 ? (
+                    <div className="notification-empty">Checking stock levels...</div>
+                  ) : notificationItems.length > 0 ? (
+                    <div className="notification-list">
+                      {notificationItems.map((product: any) => {
+                        const isOut = Number(product.stock || 0) <= 0;
+                        return (
+                          <div className="notification-item" key={product._id || product.sku || product.name}>
+                            <div className={`notification-symbol ${isOut ? 'out' : 'low'}`}>
+                              <AlertTriangle size={16} />
+                            </div>
+                            <div className="notification-copy">
+                              <b>{isOut ? 'Out of stock' : 'Low stock'}: {product.name || 'Unnamed product'}</b>
+                              <small>{product.sku ? `${product.sku} · ` : ''}{Number(product.stock || 0)} {product.unit || 'pcs'} remaining</small>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <div className="notification-empty">
+                      <span className="success-dot" /> No stock alerts. Inventory levels look healthy.
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
             <div className="top-avatar">{user.name?.[0]}</div>
           </div>
         </header>
@@ -740,7 +829,7 @@ export default function App() {
                   <thead>
                     <tr>
                       {(page === 'products'
-                        ? ['NAME', 'SKU', 'CATEGORY', 'COST', 'PRICE', 'STOCK', 'ACTIONS']
+                        ? ['NAME', 'SKU', 'CATEGORY', 'COST', 'PRICE', 'STOCK', 'UNIT', 'ACTIONS']
                         : ['NAME', 'EMAIL', 'PHONE', 'ADDRESS', 'ACTIONS']
                       ).map((heading) => (
                         <th key={heading}>{heading}</th>
@@ -759,9 +848,10 @@ export default function App() {
                             <td>{money(row.sellingPrice)}</td>
                             <td>
                               <span className={row.stock <= row.reorderLevel ? 'stock-warning' : ''}>
-                                {row.stock} {row.unit}
+                                {row.stock}
                               </span>
                             </td>
+                            <td>{row.unit || 'pcs'}</td>
                           </>
                         ) : (
                           <>

@@ -14,3 +14,61 @@
 .stock-warning{white-space:nowrap}.table-wrap table tbody tr:hover{background:#fafaff}
 .report-chart-panel{overflow:hidden}.report-chart{width:100%}.inventory-highlight{position:relative;overflow:hidden}.inventory-highlight:after{content:"";position:absolute;width:110px;height:110px;border:1px solid #d9d1ff;border-radius:50%;right:-30px;top:-40px;box-shadow:0 0 0 18px #e9e5ff70}
 @media(max-width:560px){.head-actions{display:grid;grid-template-columns:1fr 1fr;width:100%}.head-actions>*{width:100%}.transaction-line{grid-template-columns:minmax(0,1fr) 75px 30px}.transaction-line label:nth-child(3){grid-column:1/3}.transaction-line .line-total{grid-column:1/3}.transaction-adjustments{grid-template-columns:1fr}.reports-hero-icon{display:none}}
+
+
+/* Product inventory fields: keep opening quantity and unit clearly separate. */
+.inventory-fields{margin-top:18px;padding:16px;border:1px solid #e8eaf2;border-radius:11px;background:#fafbff}
+.inventory-section-title{display:flex;flex-direction:column;gap:4px;margin-bottom:13px}
+.inventory-section-title b{font:700 13px Manrope,sans-serif;color:#202b3c}
+.inventory-section-title small{font-size:10px;color:#98a2b3}
+.inventory-fields-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.inventory-fields-grid label{display:flex;flex-direction:column;gap:6px;font-size:10px;color:#475467;font-weight:600}
+.inventory-fields-grid input,.inventory-fields-grid select{height:40px;width:100%;border:1px solid #d0d5dd;border-radius:8px;padding:0 11px;background:#fff;color:#344054;font:12px 'DM Sans',sans-serif;min-width:0}
+.notification-wrap{position:relative}
+.notification-wrap .notification{position:relative}
+.notification-count{position:absolute;right:-4px;top:-5px;min-width:17px;height:17px;padding:0 4px;border-radius:20px;background:#e5484d;color:#fff;font-size:9px;font-weight:700;display:grid;place-items:center;border:2px solid #fff}
+.notification-panel{position:absolute;right:0;top:calc(100% + 13px);width:min(340px,calc(100vw - 30px));background:#fff;border:1px solid #e8eaf0;border-radius:13px;box-shadow:0 18px 45px #17203320;z-index:100;padding:0;overflow:hidden}
+.notification-panel-head{display:flex;align-items:center;justify-content:space-between;padding:15px 16px;border-bottom:1px solid #edf0f5}
+.notification-panel-head b,.notification-panel-head small{display:block}
+.notification-panel-head b{font:700 13px Manrope,sans-serif;color:#202b3c}
+.notification-panel-head small{font-size:10px;color:#98a2b3;margin-top:3px}
+.notification-refresh{border:0;background:#f3f1ff;color:#5b4dcc;border-radius:6px;padding:6px 9px;font-size:10px;font-weight:700;cursor:pointer}
+.notification-list{max-height:330px;overflow:auto}
+.notification-item{display:flex;align-items:flex-start;gap:11px;padding:13px 16px;border-bottom:1px solid #f0f1f5}
+.notification-item:last-child{border-bottom:0}
+.notification-symbol{width:32px;height:32px;flex:0 0 32px;border-radius:9px;display:grid;place-items:center}
+.notification-symbol.low{background:#fff5e8;color:#d97706}
+.notification-symbol.out{background:#fff0f0;color:#dc2626}
+.notification-item b,.notification-item small{display:block}
+.notification-item b{font-size:11px;color:#344054}
+.notification-item small{font-size:10px;line-height:1.5;color:#667085;margin-top:3px}
+.notification-empty{display:flex;align-items:center;gap:9px;padding:22px 16px;font-size:11px;color:#667085}
+@media(max-width:560px){.inventory-fields-grid{grid-template-columns:1fr}.notification-panel{right:-8px}}
+
+
+/* Refined enterprise sidebar and organization identity */
+.sidebar{background:#111820;border-right:1px solid #202a35;padding:25px 15px 17px}
+.brand{padding:0 10px 27px}
+.brand-mark{background:#263746;box-shadow:none;border:1px solid #34495a}
+.workspace{background:#1a2632;border:1px solid #2b3947;border-radius:10px;margin-bottom:27px}
+.workspace-icon{background:#dce8f0;color:#263746}
+.nav-label{color:#8492a2;font-size:9px;letter-spacing:1.35px}
+.nav-item{height:42px;border-radius:8px;color:#aab5c1;font-size:12px;transition:background .18s ease,color .18s ease}
+.nav-item:hover{background:#202d39;color:#f8fafc}
+.nav-item.active{background:#293744;color:#fff;box-shadow:none}
+.bottom-label{margin-top:24px}
+.sidebar-bottom{border-top:1px solid #26323e;padding-top:12px}
+.profile{border-top:0;padding:7px 5px 13px;gap:10px}
+.avatar{background:#344454;color:#f1f5f9}
+.profile-info b{font-size:11px;font-weight:600}
+.profile-info small{color:#9aa8b7}
+.organization-profile{display:flex;align-items:center;gap:10px;padding:11px 9px;margin-top:5px;background:#1a2632;border:1px solid #2a3947;border-radius:10px;min-width:0}
+.organization-avatar{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:8px;background:#344454;color:#dce8f0}
+.organization-info{flex:1;min-width:0}
+.organization-info b,.organization-info small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.organization-info b{font-size:11px;font-weight:600;color:#f8fafc}
+.organization-info small{font-size:9px;color:#9aa8b7;margin-top:4px}
+.organization-status{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#36b58a;box-shadow:0 0 0 3px #36b58a20}
+@media(max-width:760px){.sidebar{padding-top:19px}.organization-profile{margin-bottom:2px}}
+
+.notification-wrap{position:relative;display:flex;align-items:center}.notification-copy{flex:1;min-width:0}.notification-copy b{font-size:11px;color:#344054;line-height:1.4}.notification-copy small{display:block;font-size:10px;color:#667085;margin-top:4px;line-height:1.45}.notification-refresh{display:inline-flex;align-items:center;gap:5px}.notification-refresh:disabled{opacity:.55;cursor:wait}.notification-error{color:#b42318;background:#fff7f6}
