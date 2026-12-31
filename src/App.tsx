@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import {
@@ -239,9 +240,27 @@ export default function App() {
       setError('There is no data to export yet.');
       return;
     }
-    const columns = Array.from(new Set(source.flatMap((item: any) => Object.keys(item).filter((key) => !['_id', '__v', 'companyId'].includes(key)))));
-    const cell = (value: any) => `"${String(typeof value === 'object' && value !== null ? JSON.stringify(value) : value ?? '').replace(/"/g, '""')}"`;
-    const csv = [columns.map(cell).join(','), ...source.map((item: any) => columns.map((key) => cell(item[key])).join(','))].join('\r\n');
+    const columns: string[] = Array.from(
+      new Set<string>(
+        source.flatMap((item: any) =>
+          (Object.keys(item) as string[]).filter(
+            (key: string) => !['_id', '__v', 'companyId'].includes(key)
+          )
+        )
+      )
+    );
+    const cell = (value: any) =>
+      `"${String(
+        typeof value === 'object' && value !== null
+          ? JSON.stringify(value)
+          : value ?? ''
+      ).replace(/"/g, '""')}"`;
+    const csv = [
+      columns.map((key: string) => cell(key)).join(','),
+      ...source.map((item: any) =>
+        columns.map((key: string) => cell(item[key])).join(',')
+      )
+    ].join('\r\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
