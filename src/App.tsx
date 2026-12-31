@@ -532,8 +532,8 @@ export default function App() {
                 cursor: 'pointer'
               }}
             >
-              <option value="BDT">৳ BDT (Taka)</option>
-              <option value="USD">$ USD (Dollar)</option>
+              <option value="BDT">৳ TK</option>
+              <option value="USD">$ Dollar</option>
             </select>
             <div className="search-global">
               <Search size={16} />
